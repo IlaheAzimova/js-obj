@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS</title>
+    <style>
+        body {
+            background: rgb(220, 248, 220);
+        }
+    </style>
+</head>
+
+<body>
+    <!--task1-->
+    <h1>Məlumat</h1>
+    <p></p>
+    <hr>
+      <!--task2-->
+    <h1>Şəxsi məlumatları daxil et</h1>
+    <input type="text" id="ad" placeholder="Adinizi daxil edin">
+    <br>
+    <input type="number" id="yas" placeholder="Yasinizi daxil edin" style="margin:10px 0">
+    <br>
+    <button onclick="gonder()" style=" background:green; color: white; border: none; padding: 8px;">Gonder</button>
+    <p id="res"></p>
+    <hr>
+     <!--task3-->
+    <h1>Məhsulun Qiymətini Hesablama</h1>
+    <label for="">Mehsulun adi</label> <input type="text" id="name">
+    <br>
+    <label for="">Qiymet </label><input type="number" id="price" style="margin:10px 0">
+    <br>
+    <label for="">Vergi nisbeti(%) </label><input type="number" id="tax">
+    <br>
+    <button onclick="hesabla()"
+        style="margin: 10px 0; background:green; color: white; border: none; padding: 8px;">Hesabla</button>
+    <p id="ntc"></p>
+    <hr>
+     <!--task4-->
+    <h1>Məhsul Alışını Hesablama</h1>
+    <label for="">Mehsulun adi</label> <input type="text" id="name2">
+    <br>
+    <label for="">Qiymet (AZN) </label><input type="number" id="price2" style="margin:10px 0">
+    <br>
+    <label for="">Say (Miqdar) </label><input type="number" id="say">
+    <br>
+    <button onclick="hesabla2()"
+        style="margin: 10px 0; background:green; color: white; border: none; padding: 8px;">Hesabla</button>
+    <p id="end"></p>
+
+
+    <script>
+        //task1
+        const p = document.querySelector('p')
+        class About {
+            constructor(name, year, location) {
+                this.name = name
+                this.year = year
+                this.location = location
+                this.age = function () {
+                    return new Date().getFullYear() - this.year
+                }
+
+            }
+
+        }
+        let user = new About('Ilahe', 2006, 'Div Academy')
+        p.innerHTML = `Salam , mənim adım ${user.name}, ${user.age()} yaşım var ve ${user.location} kursunda oxuyuram .`
+
+       //task2
+
+        function gonder() {
+            const ad = document.getElementById('ad')
+            const yas = document.getElementById('yas')
+            const res = document.getElementById('res')
+            if (yas.value < 18) {
+                res.innerHTML = `${ad.value}-Giriş qadağandır`
+            } else (
+                res.innerHTML = `${ad.value}-Girişə uyğundur`
+            )
+        }
+
+        //task3
+        function hesabla() {
+            const name = document.getElementById('name')
+            const price = document.getElementById('price')
+            const tax = document.getElementById('tax')
+            const ntc = document.getElementById('ntc')
+            let netice = +price.value + price.value * tax.value / 100
+            ntc.innerHTML = ` Məhsulun adı: ${name.value}<br>
+
+            Vergi ilə birlikdə qiymət: ${netice} AZN`
+        }
+
+        //task4
+        function hesabla2() {
+            const name2 = document.getElementById('name2')
+            const price2 = document.getElementById('price2')
+            const say = document.getElementById('say')
+            const end = document.getElementById('end')
+            let qiymet = price2.value * say.value
+            end.innerHTML = `${name2.value} üçün ${say.value} ədəd məhsulun ümumi qiyməti: ${qiymet} AZN`
+
+        }
+
+    </script>
+
+    
+</body>
+
+</html>
